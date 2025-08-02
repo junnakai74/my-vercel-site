@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>インタラクティブAI開発ロードマップ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Refreshing Green -->
+    <!-- Application Structure Plan: A user-centric, guided journey design. Instead of a linear report, the app is structured into thematic, interactive sections. 1. Core Concepts: Simplifies fundamental ideas. 2. Interactive Tool Advisor: The core of the app, allowing users to select their project goal and receive tailored tool recommendations, directly translating the report's primary advice into an actionable experience. 3. AI Model Comparator: Uses a chart and interactive cards for easy comparison. 4. Project Roadmaps: Uses a tabbed interface to organize complex information without overwhelming the user. This structure was chosen to transform passive reading into active exploration, empowering the non-technical user to make informed decisions based on their specific needs. -->
+    <!-- Visualization & Content Choices: 1. Core Concepts (Frontend/Backend): Goal: Inform -> Presentation: Styled HTML divs -> Interaction: Static visual metaphor -> Justification: Simplifies abstract concepts for non-tech users. 2. Tool Advisor: Goal: Organize/Compare -> Presentation: Interactive buttons and dynamic info cards -> Interaction: User clicks project goal, JS updates UI to show recommended/not-recommended tools -> Justification: Provides personalized, actionable advice, which is the report's main purpose. 3. AI Model Costs: Goal: Compare -> Viz: Chart.js Bar Chart -> Interaction: Hover/click on chart bars reveals detailed info cards -> Justification: Visualizes quantitative cost data effectively and links it to qualitative analysis. 4. Roadmaps: Goal: Organize -> Presentation: Tabbed interface -> Interaction: Click tabs to switch content -> Justification: Manages large amounts of text cleanly, allowing users to focus on one project at a time. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F7FAF9;
+            color: #2D3748;
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .tab-active {
+            background-color: #2F624F;
+            color: #FFFFFF;
+        }
+        .tab-inactive {
+            background-color: #D8E9E4;
+            color: #2F624F;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .smooth-transition {
+            transition: all 0.3s ease-in-out;
+        }
+        .tool-card-recommended {
+            border-color: #2F624F;
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .tool-card-not-recommended {
+            border-color: #B8D1C4;
+            opacity: 0.7;
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#2F624F] mb-2">インタラクティブAI開発ロードマップ</h1>
+            <p class="text-lg text-gray-700">プログラミング不要で、あなたのアイデアを形にするための戦略ガイド</p>
+        </header>
+
+        <main>
+            <section id="concepts" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#5A8F7B]">1. 基本コンセプト：アプリの仕組みを知ろう</h2>
+                <div class="bg-white/80 rounded-2xl shadow-lg p-8 glassmorphism">
+                    <p class="mb-6 text-center">Webアプリケーションはレストランによく例えられます。ユーザーが直接触れる「フロントエンド」と、裏で動く「バックエンド」の2つで成り立っています。この2つは「API」というウェイター役を通じて連携します。</p>
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-center">
+                        <div class="w-full md:w-1/3 p-6 bg-[#D8E9E4] rounded-xl shadow-md">
+                            <h3 class="text-2xl font-bold mb-2 text-[#2F624F]">フロントエンド</h3>
+                            <p class="text-sm">🍽️ お客様の目に触れる場所</p>
+                            <p class="mt-2 text-gray-700">アプリの見た目や操作画面。相続税シミュレーターの入力フォームや、チャット画面などがこれにあたります。</p>
+                        </div>
+                        <div class="text-4xl font-bold text-[#5A8F7B]">↔️</div>
+                        <div class="w-full md:w-1/3 p-6 bg-[#D8E9E4] rounded-xl shadow-md">
+                            <h3 class="text-2xl font-bold mb-2 text-[#2F624F]">バックエンド</h3>
+                            <p class="text-sm">🍳 舞台裏の厨房</p>
+                            <p class="mt-2 text-gray-700">データ処理やAIの思考部分。税金の計算ロジックや、AIが知識を参照するデータベースがこれにあたります。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tools" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#5A8F7B]">2. あなたのプロジェクトに最適なツールは？</h2>
+                <p class="text-center text-gray-700 mb-8">作りたいものを選んで、推奨ツールと戦略を確認しましょう。</p>
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button onclick="updateTools('clone')" class="px-6 py-3 font-bold text-white bg-[#2F624F] rounded-full shadow-lg hover:bg-[#254F3F] smooth-transition">デジタルクローンを作りたい</button>
+                    <button onclick="updateTools('tax')" class="px-6 py-3 font-bold text-white bg-[#2F624F] rounded-full shadow-lg hover:bg-[#254F3F] smooth-transition">相続税シミュレーターを作りたい</button>
+                    <button onclick="updateTools('business')" class="px-6 py-3 font-bold text-white bg-[#2F624F] rounded-full shadow-lg hover:bg-[#254F3F] smooth-transition">終活アプリでビジネスをしたい</button>
+                </div>
+                <div id="tool-recommendations" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+            </section>
+            
+            <section id="ai-models" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#5A8F7B]">3. AIの「頭脳」を選ぶ：モデル比較</h2>
+                <div class="bg-white/80 rounded-2xl shadow-lg p-8 glassmorphism">
+                    <p class="mb-6 text-center">AIエージェントの性能は、どのAIモデル（頭脳）を使うかで大きく変わります。ここでは主要3モデルのコストと特徴を比較します。グラフの項目にマウスを合わせると詳細が表示されます。</p>
+                    <div class="chart-container">
+                        <canvas id="aiModelChart"></canvas>
+                    </div>
+                    <div id="model-details" class="mt-8 grid md:grid-cols-3 gap-4 text-sm">
+                    </div>
+                </div>
+            </section>
+
+            <section id="roadmaps" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#5A8F7B]">4. プロジェクト別ロードマップ</h2>
+                <div>
+                    <div class="flex border-b border-gray-300">
+                        <button id="tab-clone" onclick="changeTab('clone')" class="flex-1 py-3 px-4 font-bold text-center tab-active">デジタルクローン</button>
+                        <button id="tab-tax" onclick="changeTab('tax')" class="flex-1 py-3 px-4 font-bold text-center tab-inactive">相続税シミュレーター</button>
+                        <button id="tab-business" onclick="changeTab('business')" class="flex-1 py-3 px-4 font-bold text-center tab-inactive">終活アプリビジネス</button>
+                    </div>
+                    <div id="content-clone" class="p-8 bg-white/80 rounded-b-2xl shadow-lg glassmorphism">
+                        <h3 class="font-bold text-xl mb-4 text-[#2F624F]">目標：自分の知識を学習したAIを作る</h3>
+                        <p class="mb-4">これは典型的なRAG（検索拡張生成）のユースケースです。AIに特定の知識を与え、その範囲内で回答させます。</p>
+                        <ol class="list-decimal list-inside space-y-2">
+                            <li><strong>ツール選定：</strong> AI特化プラットフォーム「Dify」が最適です。</li>
+                            <li><strong>知識の準備：</strong> 自分のメモやメールなどをテキストファイルやPDFにまとめます。</li>
+                            <li><strong>Difyでアプリ作成：</strong> Difyにサインアップし、「ナレッジ」に準備したファイルをアップロードします。</li>
+                            <li><strong>人格設定：</strong> プロンプトで「あなたは〇〇のデジタルクローンです」とAIの役割を定義します。</li>
+                            <li><strong>テストと公開：</strong> Dify上で動作確認し、Webサイトに埋め込んだりAPIで利用します。</li>
+                        </ol>
+                    </div>
+                    <div id="content-tax" class="hidden p-8 bg-white/80 rounded-b-2xl shadow-lg glassmorphism">
+                         <h3 class="font-bold text-xl mb-4 text-[#2F624F]">目標：複雑で正確な計算ツールを作る</h3>
+                         <p class="mb-4 text-red-600 font-bold">警告：計算ロジックにChatGPTなどの生成AIを使ってはいけません。誤った情報を生成する可能性があり危険です。</p>
+                        <ol class="list-decimal list-inside space-y-2">
+                            <li><strong>ツール選定：</strong> 複雑なロジックを正確に組める「Bubble」が最適です。</li>
+                            <li><strong>ロジック設計：</strong> 最重要工程。税理士に相談するか、法律を徹底的に調べ、計算ルールをフローチャートにまとめます。</li>
+                            <li><strong>データベース設計：</strong> Bubbleで資産や相続人などのデータを管理する箱を作ります。</li>
+                            <li><strong>ロジック実装：</strong> Bubbleのワークフロー機能で、フローチャートを実際の処理に変換します。</li>
+                            <li><strong>厳密なテスト：</strong> 多数のシナリオでテストし、100%の正確性を確認します。</li>
+                        </ol>
+                    </div>
+                    <div id="content-business" class="hidden p-8 bg-white/80 rounded-b-2xl shadow-lg glassmorphism">
+                        <h3 class="font-bold text-xl mb-4 text-[#2F624F]">目標：拡張性のあるビジネス用アプリを作る</h3>
+                        <p class="mb-4">多機能で、将来の拡張や多くのユーザー利用に耐えるプラットフォームが必要です。</p>
+                        <ol class="list-decimal list-inside space-y-2">
+                            <li><strong>プラットフォーム選定：</strong> 複雑なビジネスアプリの構築実績が豊富な「Bubble」が最適です。</li>
+                            <li><strong>段階的開発（MVP）：</strong> 一度に全て作らず、段階的に機能をリリースします。<br>
+                                <span class="ml-4 block mt-1"><strong>MVP 1:</strong> デジタル遺品保管庫（中核機能）</span>
+                                <span class="ml-4 block"><strong>MVP 2:</strong> 相続税シミュレーター（プレミアム機能として統合）</span>
+                                <span class="ml-4 block"><strong>MVP 3:</strong> AIアシスタント（Difyで構築し、Bubbleに連携）</span>
+                            </li>
+                            <li><strong>学習：</strong> Bubbleの公式チュートリアルや日本語コミュニティを活用して基礎を習得します。</li>
+                            <li><strong>収益化：</strong> サブスクリプションなど、ビジネスモデルを設計しBubbleで実装します。</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="costs" class="text-center">
+                 <h2 class="text-3xl font-bold text-center mb-8 text-[#5A8F7B]">5. コストと90日間の行動計画</h2>
+                 <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white/80 rounded-2xl shadow-lg p-8 glassmorphism">
+                        <h3 class="font-bold text-xl mb-4 text-[#2F624F]">主なコストの内訳</h3>
+                        <p class="mb-4">アプリの運用コストは主に3つ。多くは無料から始められます。</p>
+                        <ul class="text-left space-y-2">
+                            <li><strong>フロントエンド (例: Bubble):</strong> 無料プランで開発可能。公開時に月額$32〜。</li>
+                            <li><strong>AIバックエンド (例: Dify):</strong> 無料プランあり。本格利用で月額$59〜、またはセルフホスト。</li>
+                            <li class="font-bold"><strong>AIモデルAPI利用料 (最重要):</strong> 完全従量課金。使った分だけ費用が発生します。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl shadow-lg p-8 glassmorphism">
+                        <h3 class="font-bold text-xl mb-4 text-[#2F624F]">最初の90日間アクションプラン</h3>
+                        <ol class="list-decimal list-inside text-left space-y-2">
+                            <li><strong>1ヶ月目 (基礎固め):</strong> Bubbleの公式チュートリアルを完了し、簡単なアプリを自作する。</li>
+                            <li><strong>2ヶ月目 (AI連携):</strong> Difyでデジタルクローンのプロトタイプを作成。BubbleからAIのAPIを呼び出す練習をする。</li>
+                            <li><strong>3ヶ月目 (本格始動):</strong> 終活アプリの最小限の機能を定義し、Bubbleで構築を開始する。</li>
+                        </ol>
+                    </div>
+                 </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-16 pt-8 border-t border-gray-300">
+            <p class="text-gray-500">このレポートは、提供された情報源に基づき生成されたインタラクティブなガイドです。</p>
+            <p class="text-sm text-gray-400 mt-2">2025年7月版</p>
+        </footer>
+    </div>
+
+    <script>
+        const toolData = {
+            bubble: {
+                name: 'Bubble',
+                type: '統合型アプリ開発プラットフォーム',
+                description: 'フロントエンド、バックエンド、データベースの全てを内包。複雑なビジネスロジックやデータ駆動型アプリの構築に最適。',
+                verdict: '終活アプリや相続税シミュレーターのような、複雑で信頼性が求められるビジネスアプリケーションの構築に最も強力な選択肢です。',
+                projects: '相続税シミュレーター、終活アプリビジネス',
+                recommendation: '推奨'
+            },
+            dify: {
+                name: 'Dify',
+                type: 'AIアプリケーション開発プラットフォーム',
+                description: 'RAG（検索拡張生成）やAIエージェントの構築に特化。独自の知識ベースを持つチャットボットを簡単に作成できます。',
+                verdict: 'デジタルクローンのような、特定の知識に基づくAI応答が中核となるプロジェクトに最適です。',
+                projects: 'デジタルクローン、終活アプリのAIアシスタント機能',
+                recommendation: '推奨'
+            },
+            n8n: {
+                name: 'n8n',
+                type: 'ワークフロー自動化ツール',
+                description: '多数のサービスをAPIで連携させ、タスクを自動化します。',
+                verdict: 'プロトタイプには使えますが、複雑な処理にはコード知識が必要な場面が多く、商用ライセンスにも制約があるためビジネス利用には注意が必要です。',
+                recommendation: '非推奨'
+            },
+            cursor: {
+                name: 'Cursor',
+                type: 'AI搭載コードエディタ',
+                description: 'AIの支援を受けながら効率的にコードを書くためのツールです。',
+                verdict: 'これは「プログラマー向け」のツールです。プログラミングができないユーザーには全く役に立ちません。学習対象から除外すべきです。',
+                recommendation: '非推奨'
+            }
+        };
+
+        const projectTools = {
+            clone: ['dify', 'bubble', 'n8n', 'cursor'],
+            tax: ['bubble', 'dify', 'n8n', 'cursor'],
+            business: ['bubble', 'dify', 'n8n', 'cursor']
+        };
+        
+        const projectRecommendations = {
+            clone: { dify: '推奨 (中核機能)', bubble: '連携用として推奨', n8n: '非推奨', cursor: '非推奨' },
+            tax: { bubble: '推奨', dify: '非推奨', n8n: '非推奨', cursor: '非推奨' },
+            business: { bubble: '推奨', dify: '連携用として推奨', n8n: '非推奨', cursor: '非推奨' }
+        };
+
+        function createToolCard(toolKey, recommendationStatus) {
+            const tool = toolData[toolKey];
+            const isRecommended = recommendationStatus.includes('推奨');
+            const cardClass = isRecommended ? 'tool-card-recommended' : 'tool-card-not-recommended';
+            
+            let projectSuitabilityHTML = '';
+            if (tool.projects) {
+                projectSuitabilityHTML = `
+                    <div class="mt-4 pt-4 border-t border-green-200">
+                        <p class="text-xs font-bold text-[#2F624F]">最適なプロジェクト：</p>
+                        <p class="text-sm text-gray-700 mt-1">${tool.projects}</p>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="bg-white/90 rounded-2xl shadow-md p-6 border-2 ${cardClass} smooth-transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-[#2F624F]">${tool.name}</h3>
+                            <span class="px-3 py-1 text-xs font-bold text-white rounded-full text-center ${isRecommended ? 'bg-[#2F624F]' : 'bg-gray-400'}">${recommendationStatus}</span>
+                        </div>
+                        <p class="text-sm font-semibold text-gray-500 mb-3">${tool.type}</p>
+                        <p class="text-sm text-gray-700 mb-4">${tool.description}</p>
+                        <p class="text-sm font-bold text-gray-800 bg-[#D8E9E4]/70 p-3 rounded-lg">${tool.verdict}</p>
+                    </div>
+                    ${projectSuitabilityHTML}
+                </div>
+            `;
+        }
+        
+        function updateTools(project) {
+            const container = document.getElementById('tool-recommendations');
+            container.innerHTML = '';
+            const toolsToShow = projectTools[project];
+            const recommendations = projectRecommendations[project];
+
+            toolsToShow.forEach(toolKey => {
+                container.innerHTML += createToolCard(toolKey, recommendations[toolKey]);
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            updateTools('clone');
+        });
+
+        function changeTab(tabName) {
+            const tabs = ['clone', 'tax', 'business'];
+            tabs.forEach(tab => {
+                document.getElementById(`tab-${tab}`).classList.remove('tab-active');
+                document.getElementById(`tab-${tab}`).classList.add('tab-inactive');
+                document.getElementById(`content-${tab}`).classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabName}`).classList.add('tab-active');
+            document.getElementById(`tab-${tabName}`).classList.remove('tab-inactive');
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+        }
+
+        const aiModelData = {
+            labels: ['Google Gemini 2.5 Pro', 'OpenAI GPT-4o', 'Anthropic Claude 3.5 Sonnet'],
+            datasets: [
+                {
+                    label: '入力コスト ($/1Mトークン)',
+                    data: [4.0, 5, 3],
+                    backgroundColor: 'rgba(47, 98, 79, 0.7)',
+                    borderColor: 'rgba(47, 98, 79, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: '出力コスト ($/1Mトークン)',
+                    data: [12.0, 15, 15],
+                    backgroundColor: 'rgba(216, 233, 228, 0.8)',
+                    borderColor: 'rgba(216, 233, 228, 1)',
+                    borderWidth: 1
+                }
+            ],
+            details: [
+                {
+                    name: 'Google Gemini 2.5 Pro',
+                    pros: '・業界をリードするマルチモーダル性能\n・さらに拡張されたコンテキストウィンドウ\n・入力トークンのコストパフォーマンスが依然として高い',
+                    cons: '・最新モデルのため、まだ情報が少ない部分も\n・特定のタスクでは他モデルに劣る可能性もゼロではない',
+                    bestFor: '動画や音声を含む大量の資料を読み込ませるアプリや、最先端の性能を求める場合に最適。'
+                },
+                {
+                    name: 'OpenAI GPT-4o',
+                    pros: '・業界標準としての安定感と実績\n・非常に高速なレスポンス\n・全体的に高性能でバランスが良い',
+                    cons: '・他モデルと比較して料金がやや高め\n・人気のためAPIが遅延する場合がある',
+                    bestFor: '最高の性能と速度をバランス良く求め、安定感を重視する場合に最適。'
+                },
+                {
+                    name: 'Anthropic Claude 3.5 Sonnet',
+                    pros: '・日本語の自然さ、丁寧さに定評がある\n・長文の読解、要約、生成が得意\n・コーディング能力が非常に高い',
+                    cons: '・レスポンス速度が若干遅い場合がある\n・マルチモーダル性能はGPT-4oに軍配が上がることも',
+                    bestFor: '対話の品質、特に日本語の自然さを最優先するアプリ（デジタルクローン等）に最適。'
+                }
+            ]
+        };
+        
+        const modelDetailsContainer = document.getElementById('model-details');
+        
+        function displayModelDetails(index) {
+            modelDetailsContainer.innerHTML = '';
+            const details = aiModelData.details;
+            details.forEach((detail, i) => {
+                const isActive = i === index;
+                modelDetailsContainer.innerHTML += `
+                    <div class="p-4 rounded-lg smooth-transition ${isActive ? 'bg-[#D8E9E4]' : 'bg-transparent'}">
+                        <h4 class="font-bold text-[#2F624F]">${detail.name}</h4>
+                        <p class="mt-2 whitespace-pre-wrap"><strong>長所:</strong>\n${detail.pros}</p>
+                        <p class="mt-2 whitespace-pre-wrap"><strong>短所:</strong>\n${detail.cons}</p>
+                        <p class="mt-2 font-bold whitespace-pre-wrap">${detail.bestFor}</p>
+                    </div>
+                `;
+            });
+        }
+
+        const ctx = document.getElementById('aiModelChart').getContext('2d');
+        const aiModelChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: aiModelData.labels,
+                datasets: aiModelData.datasets
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'コスト ($/1Mトークン)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            callback: function(value, index, values) {
+                                const label = this.getLabelForValue(value);
+                                if (label.length > 16) {
+                                    return label.split(' ').map(word => word.length > 8 ? word.substring(0, 8) + '...' : word);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        enabled: true,
+                        mode: 'index',
+                        intersect: false,
+                    }
+                },
+                onHover: (event, chartElement) => {
+                    if (chartElement.length) {
+                        const index = chartElement[0].index;
+                        displayModelDetails(index);
+                    } else {
+                        modelDetailsContainer.innerHTML = aiModelData.details.map(detail => `
+                            <div class="p-4 rounded-lg bg-transparent smooth-transition">
+                                <h4 class="font-bold text-[#2F624F]">${detail.name}</h4>
+                                <p class="mt-2 whitespace-pre-wrap"><strong>長所:</strong>\n${detail.pros}</p>
+                                <p class="mt-2 whitespace-pre-wrap"><strong>短所:</strong>\n${detail.cons}</p>
+                                <p class="mt-2 font-bold whitespace-pre-wrap">${detail.bestFor}</p>
+                            </div>
+                        `).join('');
+                    }
+                }
+            }
+        });
+        
+        displayModelDetails(-1);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIコンシェルジェ インタラクティブ戦略レポート</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Trustworthy Teal & Olive -->
+    <!-- Application Structure Plan: A strategic journey designed to mirror the user acquisition funnel. It starts with the core problem ('他人事の壁'), moves to an interactive simulation of the MVP ('AI資産ドック') to create the 'Aha! Moment', then presents the full product portfolio, the technology blueprint, market opportunity, and a concrete roadmap. This structure transforms a static business plan into a compelling, persuasive narrative that stakeholders can experience directly, reinforcing the core strategy's validity. -->
+    <!-- Visualization & Content Choices: 1. Service Blueprint: Goal: Organize -> Viz: Styled HTML table -> Interaction: Static -> Justification: Clearly displays the user journey and backend processes without complex diagrams, adhering to the no-SVG rule. 2. Market Opportunity: Goal: Compare -> Viz: Chart.js Bar Chart -> Interaction: Hover for tooltips -> Justification: Effectively visualizes quantitative market data (SAM vs SOM) and ARR potential. 3. Product Portfolio: Goal: Organize -> Viz: Tabbed interface -> Interaction: Click to switch content -> Justification: Manages detailed information for three distinct products cleanly. 4. Technology Stack: Goal: Inform -> Viz: Styled HTML divs (Flexbox) -> Interaction: Static -> Justification: Visually represents the 'Hub & Spoke' architecture simply and effectively. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F8F9FA;
+            color: #343A40;
+        }
+        .text-primary { color: #1A535C; }
+        .text-secondary { color: #4ECDC4; }
+        .bg-primary { background-color: #1A535C; }
+        .bg-secondary { background-color: #4ECDC4; }
+        .bg-light { background-color: #F8F9FA; }
+        .bg-white-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .btn-primary {
+            background-color: #1A535C;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover { background-color: #16454B; }
+        .tab-active {
+            border-bottom: 3px solid #1A535C;
+            color: #1A535C;
+            font-weight: 700;
+        }
+        .tab-inactive {
+            border-bottom: 3px solid transparent;
+            color: #6C757D;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-primary mb-3">AIコンシェルジェ事業</h1>
+            <p class="text-xl text-gray-600">インタラクティブ戦略レポート</p>
+        </header>
+
+        <nav class="sticky top-0 bg-white-glass z-10 mb-12 rounded-lg shadow-sm">
+            <ul class="flex justify-center items-center p-2 space-x-2 md:space-x-6">
+                <li><a href="#problem" class="font-bold p-2 hover:text-primary transition-colors">1. 課題</a></li>
+                <li><a href="#simulation" class="font-bold p-2 hover:text-primary transition-colors">2. MVP体験</a></li>
+                <li><a href="#solution" class="font-bold p-2 hover:text-primary transition-colors">3. 製品群</a></li>
+                <li><a href="#blueprint" class="font-bold p-2 hover:text-primary transition-colors">4. 設計図</a></li>
+                <li><a href="#market" class="font-bold p-2 hover:text-primary transition-colors">5. 市場</a></li>
+                <li><a href="#roadmap" class="font-bold p-2 hover:text-primary transition-colors">6. 計画</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="problem" class="mb-20 text-center">
+                <h2 class="text-3xl font-bold text-primary mb-4">1. 根源的課題：「他人事」の壁</h2>
+                <p class="max-w-3xl mx-auto text-lg text-gray-700 leading-relaxed">
+                    事業計画の核心は、多くの人が未来への備えを「いつかやるべきこと」と認識しつつも行動できない「思考と行動のギャップ」にあります。その根源は、将来のリスクが具体的でなく、無視できる**「他人事」**に感じられるためです。我々の戦略は、この心理的障壁をテクノロジーで破壊することから始まります。
+                </p>
+            </section>
+
+            <section id="simulation" class="mb-20 bg-white rounded-2xl shadow-2xl p-6 md:p-10 border border-gray-200">
+                <h2 class="text-3xl font-bold text-primary mb-2 text-center">2. MVP体験シミュレーション：『AI資産ドック』</h2>
+                <p class="text-center text-gray-600 mb-8">これが、ユーザーの行動変容を促す「Aha!モーメント」です。わずか3分で「他人事」を「自分ごと」に変える体験をシミュレートします。</p>
+                
+                <div class="max-w-lg mx-auto">
+                    <div id="sim-step-1">
+                        <h3 class="font-bold text-lg mb-4 text-center">ステップ1：資産情報の入力</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="font-semibold text-gray-700">不動産（固定資産税評価額）</label>
+                                <input id="sim-fudousan" type="number" value="4000" class="w-full p-3 border border-gray-300 rounded-lg mt-1" placeholder="例: 4000">
+                                <p class="text-xs text-gray-500 mt-1">万円単位で入力</p>
+                            </div>
+                            <div>
+                                <label class="font-semibold text-gray-700">預貯金・有価証券</label>
+                                <input id="sim-yokin" type="number" value="4000" class="w-full p-3 border border-gray-300 rounded-lg mt-1" placeholder="例: 4000">
+                            </div>
+                            <button onclick="runSimulation()" class="w-full btn-primary font-bold py-3 rounded-lg shadow-lg">診断を実行する</button>
+                        </div>
+                    </div>
+
+                    <div id="sim-step-2" class="hidden text-center">
+                        <div class="flex justify-center items-center my-8">
+                            <div class="animate-spin rounded-full h-16 w-16 border-b-4 border-primary"></div>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-700">AIがあなたの未来のリスクを計算中...</p>
+                    </div>
+
+                    <div id="sim-step-3" class="hidden">
+                        <h3 class="font-bold text-lg mb-4 text-center">診断結果</h3>
+                        <div class="bg-light p-6 rounded-xl shadow-inner border border-gray-200 text-center">
+                            <p class="text-gray-600">あなたの配偶者が亡くなった場合（1次相続）</p>
+                            <p class="text-5xl font-extrabold text-green-600 my-2">0<span class="text-2xl ml-1">円</span></p>
+                            <p class="text-gray-500 text-sm">配偶者控除により、多くの場合納税額は発生しません。</p>
+                        </div>
+                        <div class="text-center text-5xl font-thin my-4 text-gray-400">↓</div>
+                        <div class="bg-red-50 p-6 rounded-xl shadow-inner border-2 border-red-500 text-center">
+                            <p class="text-red-800 font-bold">しかし、あなたが亡くなった場合（2次相続）</p>
+                            <p class="text-6xl font-extrabold text-red-600 my-2 animate-pulse">470<span class="text-3xl ml-1">万円</span></p>
+                            <p class="text-red-700 font-semibold">の納税が必要になる可能性があります。</p>
+                            <p class="text-red-600 text-sm mt-2">この金額を、お子様が現金で準備する必要があるかもしれません。</p>
+                        </div>
+                        <button onclick="resetSimulation()" class="w-full mt-8 bg-gray-200 text-gray-700 font-bold py-3 rounded-lg hover:bg-gray-300">もう一度試す</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="solution" class="mb-20">
+                <h2 class="text-3xl font-bold text-primary mb-8 text-center">3. 製品ポートフォリオ</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex justify-center border-b-2 border-gray-200 mb-6">
+                        <button id="btn-mvp" onclick="changeTab('mvp')" class="tab-btn px-6 py-3 text-lg tab-active">Phase 1: MVP</button>
+                        <button id="btn-platform" onclick="changeTab('platform')" class="tab-btn px-6 py-3 text-lg tab-inactive">Phase 2: Platform</button>
+                        <button id="btn-future" onclick="changeTab('future')" class="tab-btn px-6 py-3 text-lg tab-inactive">Phase 3: Future</button>
+                    </div>
+                    <div id="tab-content">
+                    </div>
+                </div>
+            </section>
+
+            <section id="blueprint" class="mb-20">
+                <h2 class="text-3xl font-bold text-primary mb-8 text-center">4. 成功への設計図</h2>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="font-bold text-xl text-primary mb-4">サービスブループリント</h3>
+                        <p class="text-sm text-gray-600 mb-4">MVP『AI資産ドック』の体験は、ユーザーの行動（顧客のアクション）と、それを支えるアプリ（フロントステージ）、システム（バックステージ）の連動によって実現されます。</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="p-2">ステージ</th>
+                                        <th class="p-2">顧客のアクション</th>
+                                        <th class="p-2">フロントステージ</th>
+                                        <th class="p-2">バックステージ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-bold">1. 発見</td>
+                                        <td class="p-2">Web広告等で知り、試す</td>
+                                        <td class="p-2">魅力的なLPを表示</td>
+                                        <td class="p-2">ユーザー登録</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-bold">2. 実行</td>
+                                        <td class="p-2">書類を撮影・入力</td>
+                                        <td class="p-2">分かりやすいUIでガイド</td>
+                                        <td class="p-2">AI-OCRでデータ抽出</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-bold">3. 確認</td>
+                                        <td class="p-2">結果を見て衝撃を受ける</td>
+                                        <td class="p-2">インパクトのある結果表示</td>
+                                        <td class="p-2">税額を自動計算</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-bold">4. 共有</td>
+                                        <td class="p-2">家族に結果を送信</td>
+                                        <td class="p-2">共有ボタンを提示</td>
+                                        <td class="p-2">安全な共有リンク生成</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-bold">5. 次へ</td>
+                                        <td class="p-2">次の行動を検討</td>
+                                        <td class="p-2">次のステップを提案</td>
+                                        <td class="p-2">パーソナライズ提案</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="font-bold text-xl text-primary mb-4">技術戦略：ハブ＆スポーク</h3>
+                        <p class="text-sm text-gray-600 mb-4">単一ツールに依存せず、各領域で最適なツールを組み合わせるハイブリッド戦略を採用します。</p>
+                        <div class="flex items-center justify-center h-48">
+                            <div class="relative flex items-center justify-center">
+                                <div class="absolute w-32 h-32 bg-primary text-white rounded-full flex items-center justify-center text-center font-bold shadow-2xl">Bubble<br>(事業基盤ハブ)</div>
+                                <div class="absolute" style="transform: rotate(45deg) translateX(100px);"><div class="w-20 h-10 bg-secondary text-white rounded-lg flex items-center justify-center text-xs font-bold shadow-lg">Dify (AI)</div></div>
+                                <div class="absolute" style="transform: rotate(165deg) translateX(100px);"><div class="w-20 h-10 bg-secondary text-white rounded-lg flex items-center justify-center text-xs font-bold shadow-lg">OCR API</div></div>
+                                <div class="absolute" style="transform: rotate(285deg) translateX(100px);"><div class="w-20 h-10 bg-secondary text-white rounded-lg flex items-center justify-center text-xs font-bold shadow-lg">外部連携</div></div>
+                            </div>
+                        </div>
+                        <ul class="text-sm space-y-2 mt-8">
+                            <li><strong class="text-primary">ハブ (Bubble):</strong> 複雑なロジック、DB、UIを担う事業全体の基盤。</li>
+                            <li><strong class="text-secondary">スポーク (Dify, API):</strong> 対話AIやOCRなど、専門的な機能をAPIで連携。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="market" class="mb-20">
+                <h2 class="text-3xl font-bold text-primary mb-8 text-center">5. 市場機会</h2>
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-10">
+                    <p class="text-center text-gray-600 mb-8">我々が参入するのは、巨大な「未実行市場」です。初期目標は、相続税意識層の1.5%にあたる約5.6万人の有料会員獲得であり、年間約6.6億円の収益ポテンシャルに相当します。</p>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="roadmap" class="mb-20">
+                <h2 class="text-3xl font-bold text-primary mb-8 text-center">6. 実行計画</h2>
+                <div class="max-w-4xl mx-auto">
+                    <div class="border-l-4 border-primary pl-6 space-y-12">
+                        <div class="relative">
+                            <div class="absolute -left-8 top-1 w-4 h-4 bg-primary rounded-full"></div>
+                            <h3 class="text-xl font-bold text-primary">Phase 1: MVP開発と市場検証 (0〜6ヶ月)</h3>
+                            <p class="text-gray-700">『AI資産ドック』による「自分ごと化」仮説を検証。診断結果の家族共有機能、専門家紹介機能（手動）を実装。</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-8 top-1 w-4 h-4 bg-gray-300 rounded-full"></div>
+                            <h3 class="text-xl font-bold text-gray-700">Phase 2: プラットフォーム基盤構築 (6〜12ヶ月)</h3>
+                            <p class="text-gray-700">診断後のユーザーを定着させるペイン解決機能（AIインポートアシスタント、リビング・ウィル作成支援等）を拡充。</p>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-8 top-1 w-4 h-4 bg-gray-300 rounded-full"></div>
+                            <h3 class="text-xl font-bold text-gray-700">Phase 3: ゲイン創出機能の展開 (12〜24ヶ月)</h3>
+                            <p class="text-gray-700">LTV向上のため、ライフクエスト機能やライフ・エンリッチメント・エンジンを実装し、B2B2C展開を本格化。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-16 pt-8 border-t border-gray-200">
+            <p class="text-gray-500">株式会社AIコンシェルジェ | インタラクティブ戦略レポート v1.0</p>
+        </footer>
+    </div>
+
+    <script>
+        const productData = {
+            mvp: {
+                title: '製品1：『AI資産ドック』（MVP：市場投入の起爆剤）',
+                description: '事業成功の鍵を握る、最優先で開発すべきプロダクトです。根源的課題である「未来について話す『きっかけ』の創造」に全リソースを集中します。',
+                features: [
+                    'ユーザー登録・認証機能',
+                    'AI-OCRによる資産情報インポート機能',
+                    '手動入力・補完機能',
+                    '【最重要】確定的ロジックによる相続税計算エンジン',
+                    '診断結果の可視化・体験デザイン機能',
+                    'セキュアな家族共有機能',
+                    '次のステップへの誘導機能'
+                ]
+            },
+            platform: {
+                title: '製品2：『パーソナル・ライフOS』（フル機能プラットフォーム）',
+                description: '『AI資産ドック』で課題を「自分ごと化」したユーザーに対し、具体的な解決策と継続的な価値を提供する包括的プラットフォームです。',
+                features: [
+                    '資産管理・整理機能群（AIインポートアシスタント、資産ダッシュボード）',
+                    'ライフデザイン機能群（AIリビング・ウィル作成支援、AI遺言書ドラフト作成支援）',
+                    'エンゲージメント機能群（ライフクエスト、ライフ・エンリッチメント・エンジン）',
+                    '連携・コミュニケーション機能群（セキュア・ファミリーコネクト、専門家ネットワーク連携）'
+                ]
+            },
+            future: {
+                title: '製品3：『AIコンシェルジュ』（将来構想：デジタルツインの実現）',
+                description: 'プラットフォームに蓄積されたユーザーの全データを知識源として、ユーザーの代理人として機能する究極のパーソナルAIです。',
+                features: [
+                    '統合ナレッジベースによる文脈理解',
+                    '高度なQ&A機能（RAG）',
+                    'プロアクティブな提案エージェント機能',
+                    '意思決定支援シミュレーション機能'
+                ]
+            }
+        };
+
+        function runSimulation() {
+            const fudousan = document.getElementById('sim-fudousan').value;
+            const yokin = document.getElementById('sim-yokin').value;
+
+            if (!fudousan || !yokin) {
+                alert('全ての項目を入力してください。');
+                return;
+            }
+
+            document.getElementById('sim-step-1').classList.add('hidden');
+            document.getElementById('sim-step-2').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('sim-step-2').classList.add('hidden');
+                document.getElementById('sim-step-3').classList.remove('hidden');
+                document.getElementById('sim-step-3').classList.add('fade-in');
+            }, 2000);
+        }
+
+        function resetSimulation() {
+            document.getElementById('sim-step-3').classList.add('hidden');
+            document.getElementById('sim-step-3').classList.remove('fade-in');
+            document.getElementById('sim-step-1').classList.remove('hidden');
+            document.getElementById('sim-fudousan').value = '4000';
+            document.getElementById('sim-yokin').value = '4000';
+        }
+
+        function changeTab(tabName) {
+            const tabContainer = document.getElementById('tab-content');
+            const data = productData[tabName];
+            
+            tabContainer.innerHTML = `
+                <div class="bg-white p-6 rounded-lg shadow-md fade-in">
+                    <h3 class="font-bold text-2xl text-primary mb-3">${data.title}</h3>
+                    <p class="text-gray-700 mb-6">${data.description}</p>
+                    <ul class="space-y-3">
+                        ${data.features.map(feature => `
+                            <li class="flex items-start">
+                                <span class="text-green-500 mr-3 mt-1">✓</span>
+                                <span>${feature.replace(/【.*】/g, '<strong class="text-red-600">$&</strong>')}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('tab-inactive');
+            });
+            
+            const activeButton = document.getElementById('btn-' + tabName);
+            if (activeButton) {
+                activeButton.classList.add('tab-active');
+                activeButton.classList.remove('tab-inactive');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            changeTab('mvp');
+            
+            const ctx = document.getElementById('marketChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['潜在市場 (SAM)', '獲得可能市場 (SOM)', '初期目標ARR'],
+                    datasets: [{
+                        label: '人数（万人） / 金額（億円）',
+                        data: [3600, 5.6, 6.6],
+                        backgroundColor: [
+                            'rgba(78, 205, 196, 0.6)',
+                            'rgba(26, 83, 92, 0.6)',
+                            'rgba(255, 166, 46, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(78, 205, 196, 1)',
+                            'rgba(26, 83, 92, 1)',
+                            'rgba(255, 166, 46, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            type: 'logarithmic',
+                            ticks: {
+                                callback: function(value, index, values) {
+                                    if (value === 10000 || value === 1000 || value === 100 || value === 10 || value === 1) {
+                                        return value;
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        const unit = context.label.includes('ARR') ? '億円' : '万人';
+                                        label += context.parsed.y + ' ' + unit;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
